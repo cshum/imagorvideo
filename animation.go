@@ -9,7 +9,7 @@ import (
 
 	"github.com/cshum/imagor"
 	"github.com/cshum/imagorvideo/ffmpeg"
-	"github.com/cshum/vipsgen/v2/vips"
+	"github.com/cshum/vipsgen/v2/vips818"
 )
 
 const (
