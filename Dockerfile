@@ -1,4 +1,4 @@
-ARG GOLANG_VERSION=1.27.4
+ARG GOLANG_VERSION=1.27.5
 ARG BASE_IMAGE=ghcr.io/cshum/imagor-base:vips8.18.8-r23-ffmpeg9.0.2
 ARG DEV_BASE_IMAGE=${BASE_IMAGE}-dev
 
@@ -15,7 +15,7 @@ ENV GOPATH=/go
 ENV PATH=/usr/local/go/bin:/go/bin:$PATH
 ENV CGO_ENABLED=1
 ENV PKG_CONFIG_PATH=/opt/imagor/lib/pkgconfig
-ENV CGO_CFLAGS=-I/opt/imagor/include
+ENV CGO_CFLAGS="-O3 -I/opt/imagor/include"
 ENV CGO_LDFLAGS="-L/opt/imagor/lib -Wl,-rpath,/opt/imagor/lib"
 
 WORKDIR ${GOPATH}/src/github.com/cshum/imagorvideo
@@ -50,6 +50,7 @@ ENV VIPS_WARNING=0
 ENV MALLOC_ARENA_MAX=2
 ENV LD_PRELOAD=/usr/local/lib/libjemalloc.so
 ENV XDG_CACHE_HOME=/tmp
+ENV VIPS_VECTOR=167772160
 
 ENV PORT=8000
 
